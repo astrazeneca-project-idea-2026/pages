@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project iDEA – FAQ 2026</title>
+<script src="https://cdn.jsdelivr.net/gh/gitbrent/PptxGenJS@3.12.0/dist/pptxgen.bundle.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--purple:#830051;--purple-dark:#5C003A;--purple-deep:#2E004F;
+--magenta:#D80B8C;--gold:#F0AB00;--teal:#00857C;
+--gradient:linear-gradient(135deg,#2E004F 0%,#830051 50%,#D80B8C 100%);
+--light-bg:#FBF5F9;--lighter:#F5E6F0;
+--green:#C5D92D;--pink:#E91E7B;--idea-purple:#6B2D7B;--cyan:#5ECFE2;--navy:#1B2A4A;
+--bg:#F9FAFB;--white:#FFFFFF;
+--text:#2D3748;--text-md:#4A5568;--text-lt:#718096;
+--border:#E2E8F0;
+--shadow:0 4px 6px -1px rgba(0,0,0,.1);
+--shadow-lg:0 10px 15px -3px rgba(0,0,0,.1);
+--radius:12px;--trans:all .3s ease;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',-apple-system,sans-serif;color:var(--text);background:var(--bg);line-height:1.7;font-size:16px}
+
+.nav{position:fixed;top:0;left:0;right:0;background:rgba(46,0,79,.97);backdrop-filter:blur(10px);padding:.5rem 2rem;z-index:1000;box-shadow:var(--shadow)}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.nav-logo svg{height:42px;width:auto}
+.nav-links{display:flex;list-style:none;gap:.2rem;flex-wrap:wrap}
+.nav-links a{color:rgba(255,255,255,.85);text-decoration:none;padding:.35rem .55rem;border-radius:6px;font-size:.75rem;transition:var(--trans)}
+.nav-links a:hover{background:rgba(240,171,0,.2);color:var(--gold)}
+.mobile-btn{display:none;background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer}
+
+.hero{background:var(--gradient);color:#fff;padding:8rem 2rem 5rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(197,217,45,.06),transparent 50%);animation:pulse 8s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.1);opacity:1}}
+.hero-content{position:relative;z-index:1;max-width:850px;margin:0 auto}
+.hero-logo{margin-bottom:2rem}
+.hero-logo svg{height:130px;width:auto}
+.hero-badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(240,171,0,.2);border:1px solid rgba(240,171,0,.4);padding:.4rem 1rem;border-radius:20px;font-size:.85rem;margin-bottom:1.5rem;color:var(--gold)}
+.hero h1{font-size:clamp(2rem,5vw,3rem);font-weight:800;margin-bottom:1rem}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:1.1rem;opacity:.9;max-width:600px;margin:0 auto 1.5rem}
+.hero-stats{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-top:1.5rem}
+.stat-item{text-align:center}
+.stat-num{display:block;font-size:2rem;font-weight:800;color:var(--gold)}
+.stat-lbl{font-size:.8rem;opacity:.8;text-transform:uppercase;letter-spacing:1px}
+.hero-btn{display:inline-flex;align-items:center;gap:.6rem;margin-top:2.5rem;padding:.9rem 2.5rem;background:var(--gold);color:var(--purple-deep);border:none;border-radius:30px;font-size:1.05rem;font-weight:700;cursor:pointer;transition:var(--trans);box-shadow:0 4px 15px rgba(240,171,0,.4)}
+.hero-btn:hover{background:#d4960a;transform:translateY(-2px)}
+
+.main{max-width:1000px;margin:0 auto;padding:3rem 1.5rem}
+
+.section{margin-bottom:3rem}
+.sec-head{display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:2px solid var(--magenta)}
+.sec-icon{width:44px;height:44px;background:var(--gradient);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 8px rgba(131,0,81,.3)}
+.sec-icon svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sec-head h2{font-size:1.5rem;color:var(--purple);font-weight:700}
+
+.ribbon{background:var(--light-bg);border:1px solid var(--lighter);border-radius:var(--radius);padding:1.5rem 2rem;display:flex;align-items:center;gap:1.5rem;margin-bottom:2rem}
+.ribbon svg{flex-shrink:0}
+.ribbon h3{color:var(--purple);font-size:1rem;margin-bottom:.25rem}
+.ribbon p{font-size:.85rem;color:var(--text-md)}
+
+.faq{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:.75rem;overflow:hidden;transition:var(--trans)}
+.faq:hover{box-shadow:var(--shadow);border-color:rgba(131,0,81,.3)}
+.faq.active{box-shadow:var(--shadow-lg);border-color:var(--purple)}
+.faq-q{width:100%;background:none;border:none;padding:1.2rem 1.5rem;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:1rem;font-weight:600;color:var(--text);transition:var(--trans)}
+.faq-q:hover{color:var(--purple)}
+.faq.active .faq-q{color:var(--purple);background:var(--light-bg)}
+.faq-q-content{display:flex;align-items:center;gap:.75rem}
+.faq-q-ico{width:32px;height:32px;min-width:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.faq-toggle{width:28px;height:28px;border-radius:50%;background:var(--lighter);display:flex;align-items:center;justify-content:center;transition:var(--trans);flex-shrink:0;font-size:1.1rem;color:var(--purple)}
+.faq.active .faq-toggle{background:var(--purple);color:#fff;transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-a-inner{padding:0 1.5rem 1.5rem;color:var(--text-md);line-height:1.8}
+.faq-a-inner p{margin-bottom:.75rem}
+.faq-a-inner ul,.faq-a-inner ol{padding-left:1.5rem;margin-bottom:.75rem}
+.faq-a-inner li{margin-bottom:.5rem}
+.faq-a-inner strong{color:var(--text)}
+.highlight-box{background:rgba(240,171,0,.08);border-left:3px solid var(--gold);padding:.75rem 1rem;border-radius:0 8px 8px 0;margin:.75rem 0}
+.warning-box{background:rgba(216,11,140,.06);border-left:3px solid var(--magenta);padding:.75rem 1rem;border-radius:0 8px 8px 0;margin:.75rem 0}
+.info-box{background:rgba(94,207,226,.08);border-left:3px solid var(--cyan);padding:.75rem 1rem;border-radius:0 8px 8px 0;margin:.75rem 0}
+.country-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+.country-tag{display:inline-flex;align-items:center;gap:.3rem;padding:.25rem .6rem;background:var(--lighter);border-radius:4px;font-size:.75rem;font-weight:600;color:var(--purple)}
+.country-tag img{width:20px;height:14px;border-radius:2px;object-fit:cover;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+
+.flow{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.75rem 0}
+.flow-step{background:var(--purple);color:#fff;padding:.4rem .8rem;border-radius:6px;font-size:.85rem;font-weight:600}
+.flow-arr{color:var(--gold);font-weight:700;font-size:1.2rem}
+
+.tl{position:relative;padding:1rem 0}
+.tl-line{position:absolute;left:28px;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,var(--green),var(--magenta),var(--cyan),var(--idea-purple));border-radius:3px}
+.tl-item{position:relative;padding-left:70px;padding-bottom:2rem;display:flex;align-items:flex-start;gap:1rem}
+.tl-item:last-child{padding-bottom:0}
+.tl-dot{position:absolute;left:18px;top:4px;width:22px;height:22px;border-radius:50%;background:var(--white);border:3px solid var(--purple);z-index:2;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(131,0,81,.2)}
+.tl-dot-inner{width:8px;height:8px;border-radius:50%;background:var(--purple)}
+.tl-item.hl .tl-dot{border-color:var(--pink);width:26px;height:26px;left:16px;top:2px;box-shadow:0 0 0 4px rgba(233,30,123,.15)}
+.tl-item.hl .tl-dot-inner{background:var(--pink);width:10px;height:10px}
+.tl-item.now .tl-dot{border-color:var(--green);background:var(--green);box-shadow:0 0 0 4px rgba(197,217,45,.2)}
+.tl-item.now .tl-dot-inner{background:#fff}
+.tl-card{flex:1;background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;transition:var(--trans);box-shadow:var(--shadow)}
+.tl-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.tl-item.hl .tl-card{border-color:var(--pink);background:linear-gradient(135deg,#FFF5F9,#FFF)}
+.tl-item.now .tl-card{border-color:var(--green);background:linear-gradient(135deg,#FCFFF0,#FFF)}
+.tl-date{display:inline-block;font-size:.75rem;font-weight:700;color:var(--purple);background:var(--lighter);padding:.2rem .6rem;border-radius:4px;margin-bottom:.4rem;text-transform:uppercase}
+.tl-item.hl .tl-date{background:rgba(233,30,123,.1);color:var(--pink)}
+.tl-item.now .tl-date{background:rgba(197,217,45,.2);color:#5A6B00}
+.tl-title{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:.2rem}
+.tl-desc{font-size:.82rem;color:var(--text-lt)}
+.tl-badge{display:inline-block;font-size:.65rem;font-weight:700;padding:.15rem .5rem;border-radius:3px;margin-top:.3rem;text-transform:uppercase}
+.badge-open{background:rgba(197,217,45,.2);color:#5A6B00}
+.badge-dl{background:rgba(233,30,123,.1);color:var(--pink)}
+.badge-ev{background:rgba(94,207,226,.15);color:#1A7A8A}
+.badge-tba{background:rgba(107,45,123,.1);color:var(--idea-purple)}
+
+.cp{background:var(--white);border:2px solid var(--purple);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg)}
+.cp-head{background:var(--gradient);padding:2rem;color:#fff;text-align:center}
+.cp-head h3{font-size:1rem;font-weight:700;opacity:.85;letter-spacing:2px;text-transform:uppercase;margin-bottom:.5rem}
+.cp-head h2{font-size:1.5rem;font-weight:800;margin-bottom:.5rem}
+.cp-head p{font-size:.9rem;opacity:.8;max-width:600px;margin:0 auto}
+.cp-body{padding:2rem}
+.cp-desc{color:var(--text-md);margin-bottom:1.5rem;text-align:center;font-size:.95rem}
+.cp-goals{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2rem}
+.cp-goal{background:var(--light-bg);border:1px solid var(--lighter);border-radius:var(--radius);padding:1.25rem}
+.cp-goal h4{font-size:.8rem;color:var(--magenta);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:.75rem}
+.cp-goal ul{list-style:none;padding:0}
+.cp-goal li{font-size:.88rem;color:var(--text-md);padding:.3rem 0 .3rem 1.2rem;position:relative}
+.cp-goal li::before{content:'›';position:absolute;left:0;color:var(--purple);font-weight:700;font-size:1.1rem}
+.cp-the-goal{background:linear-gradient(135deg,var(--purple-deep),var(--purple));border-radius:var(--radius);padding:1.5rem;color:#fff;text-align:center;margin-bottom:2rem}
+.cp-the-goal h4{font-size:.8rem;letter-spacing:2px;text-transform:uppercase;opacity:.8;margin-bottom:.5rem}
+.cp-the-goal p{font-size:1rem;line-height:1.6}
+.cp-levers{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-bottom:1.5rem}
+.cp-lever{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1rem;border-radius:25px;font-size:.8rem;font-weight:600;border:1.5px solid}
+.lv-tech{background:rgba(94,207,226,.1);border-color:var(--cyan);color:#1A7A8A}
+.lv-ai{background:rgba(107,45,123,.08);border-color:var(--idea-purple);color:var(--idea-purple)}
+.lv-beh{background:rgba(233,30,123,.08);border-color:var(--pink);color:var(--pink)}
+.lv-dig{background:rgba(240,171,0,.1);border-color:var(--gold);color:#8B6500}
+.lv-com{background:rgba(197,217,45,.15);border-color:var(--green);color:#4A5500}
+.lv-hc{background:rgba(131,0,81,.08);border-color:var(--purple);color:var(--purple)}
+.cp-format{display:flex;justify-content:center;gap:3rem;padding-top:1rem;border-top:1px solid var(--border)}
+.cp-fmt{text-align:center}
+.cp-fmt .num{font-size:1.5rem;font-weight:800;color:var(--purple)}
+.cp-fmt .lbl{font-size:.75rem;color:var(--text-lt);text-transform:uppercase}
+
+.dl-section{background:var(--white);border:2px solid var(--purple);border-radius:var(--radius);padding:2.5rem;text-align:center;margin:3rem 0;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.dl-section::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--gradient)}
+.dl-section h3{color:var(--purple);font-size:1.3rem;margin-bottom:.5rem}
+.dl-section p{color:var(--text-md);margin-bottom:1.5rem}
+.dl-btn{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 3rem;background:var(--purple);color:#fff;border:none;border-radius:8px;font-size:1.1rem;font-weight:700;cursor:pointer;transition:var(--trans);box-shadow:0 4px 12px rgba(131,0,81,.3)}
+.dl-btn:hover{background:var(--purple-dark);transform:translateY(-2px)}
+
+.footer{background:var(--purple-deep);color:rgba(255,255,255,.8);text-align:center;padding:2.5rem 2rem;margin-top:2rem}
+.footer-logo{margin-bottom:1rem}
+.footer-logo svg{height:50px;width:auto}
+.footer p{font-size:.85rem}
+.footer .accent{color:var(--gold);font-weight:600}
+
+.btt{position:fixed;bottom:2rem;right:2rem;width:45px;height:45px;background:var(--purple);color:#fff;border:none;border-radius:50%;font-size:1.2rem;cursor:pointer;opacity:0;visibility:hidden;transition:var(--trans);box-shadow:var(--shadow-lg);z-index:999}
+.btt.show{opacity:1;visibility:visible}
+.btt:hover{background:var(--magenta);transform:translateY(-3px)}
+
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(100px);background:var(--purple);color:#fff;padding:1rem 2rem;border-radius:var(--radius);box-shadow:var(--shadow-lg);font-size:.95rem;font-weight:600;opacity:0;transition:all .4s ease;z-index:9999;max-width:90vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+.loading-overlay{display:none;position:fixed;inset:0;background:rgba(46,0,79,.92);backdrop-filter:blur(8px);z-index:10000;justify-content:center;align-items:center;flex-direction:column;gap:1.5rem}
+.loading-overlay.show{display:flex}
+.loading-spinner{width:60px;height:60px;border:4px solid rgba(255,255,255,.2);border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{color:#fff;font-size:1.2rem;font-weight:700}
+.loading-sub{color:rgba(255,255,255,.6);font-size:.9rem}
+
+@media(max-width:768px){
+.nav{padding:.5rem 1rem}
+.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--purple-deep);flex-direction:column;padding:1rem}
+.nav-links.active{display:flex}
+.mobile-btn{display:block}
+.hero{padding:7rem 1.5rem 3rem}
+.hero-logo svg{height:85px}
+.main{padding:2rem 1rem}
+.faq-q{padding:1rem 1.2rem;font-size:.95rem}
+.faq-a-inner{padding:0 1.2rem 1.2rem}
+.flow{flex-direction:column;align-items:flex-start}
+.flow-arr{transform:rotate(90deg)}
+.ribbon{flex-direction:column;text-align:center}
+.cp-goals{grid-template-columns:1fr}
+.cp-format{flex-direction:column;gap:1rem}
+.tl-line{left:18px}
+.tl-dot{left:8px}
+.tl-item.hl .tl-dot{left:6px}
+.tl-item{padding-left:50px}
+}
+</style>
+</head>
+<body>
+
+<div class="loading-overlay" id="loadingOverlay">
+<div class="loading-spinner"></div>
+<div class="loading-text">Generating PowerPoint...</div>
+<div class="loading-sub">Creating branded presentation deck</div>
+</div>
+
+<nav class="nav">
+<div class="nav-inner">
+<a href="#" class="nav-logo">
+<svg viewBox="0 0 200 50" xmlns="http://www.w3.org/2000/svg">
+<circle cx="14" cy="10" r="9" fill="#C5D92D" stroke="#1B2A4A" stroke-width="2"/>
+<path d="M9 18 L9 14 Q9 10 14 10 Q19 10 19 14 L19 18" stroke="#1B2A4A" stroke-width="2" fill="none"/>
+<line x1="9" y1="20" x2="19" y2="20" stroke="#1B2A4A" stroke-width="1.5"/>
+<line x1="9.5" y1="22" x2="18.5" y2="22" stroke="#1B2A4A" stroke-width="1.3"/>
+<text x="50" y="12" font-family="Segoe UI,Arial" font-size="7" font-weight="800" fill="white" letter-spacing="1.5">PROJECT</text>
+<path d="M30 18 L30 42 M26 18 L34 18 M26 42 L34 42" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="28.5" y="20" width="3.5" height="18" rx="1.8" fill="#E91E7B"/>
+<path d="M40 18 L40 42 M40 18 L50 18 Q56 18 56 24 L56 36 Q56 42 50 42 L40 42" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M62 18 L62 42 M62 18 L74 18 M62 30 L72 30 M62 42 L74 42" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="60.5" y="24" width="3.5" height="14" rx="1.8" fill="#6B2D7B"/>
+<path d="M78 42 L86 18 L94 42 M81 34 L91 34" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M90 20 L94 42" stroke="#5ECFE2" stroke-width="4" stroke-linecap="round"/>
+</svg>
+</a>
+<button class="mobile-btn" onclick="document.getElementById('navLinks').classList.toggle('active')">☰</button>
+<ul class="nav-links" id="navLinks">
+<li><a href="#overview">Overview</a></li>
+<li><a href="#timeline">Timeline</a></li>
+<li><a href="#challenge-pack">Challenge</a></li>
+<li><a href="#presentation">Timing</a></li>
+<li><a href="#scoring">Scoring</a></li>
+<li><a href="#pitch">Pitch</a></li>
+<li><a href="#lung-cancer">Lung Cancer</a></li>
+<li><a href="#slides">Delivery</a></li>
+<li><a href="#judges">Judges</a></li>
+<li><a href="#tips">Tips</a></li>
+<li><a href="#general-qa">Q&A</a></li>
+</ul>
+</div>
+</nav>
+
+<section class="hero">
+<div class="hero-content">
+<div class="hero-logo">
+<svg viewBox="0 0 360 140" xmlns="http://www.w3.org/2000/svg">
+<circle cx="40" cy="22" r="20" fill="#C5D92D" stroke="#1B2A4A" stroke-width="3.5"/>
+<path d="M28 42 L28 35 Q28 22 40 22 Q52 22 52 35 L52 42" stroke="#1B2A4A" stroke-width="3.5" fill="none"/>
+<line x1="28" y1="46" x2="52" y2="46" stroke="#1B2A4A" stroke-width="2.8"/>
+<line x1="29" y1="50" x2="51" y2="50" stroke="#1B2A4A" stroke-width="2.5"/>
+<line x1="30" y1="54" x2="50" y2="54" stroke="#1B2A4A" stroke-width="2.2"/>
+<path d="M33 54 L37 60 L43 60 L47 54" stroke="#1B2A4A" stroke-width="2" fill="none"/>
+<text x="90" y="30" font-family="Segoe UI,Arial" font-size="20" font-weight="800" fill="white" letter-spacing="3">PROJECT</text>
+<path d="M70 50 L70 120 M58 50 L82 50 M58 120 L82 120" stroke="white" stroke-width="6" fill="none" stroke-linecap="round"/>
+<rect x="66" y="56" width="9" height="56" rx="4.5" fill="#E91E7B"/>
+<path d="M100 50 L100 120 M100 50 L130 50 Q148 50 148 68 L148 102 Q148 120 130 120 L100 120" stroke="white" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M164 50 L164 120 M164 50 L198 50 M164 85 L192 85 M164 120 L198 120" stroke="white" stroke-width="6" fill="none" stroke-linecap="round"/>
+<rect x="160" y="62" width="9" height="48" rx="4.5" fill="#6B2D7B"/>
+<path d="M214 120 L238 50 L262 120 M222 100 L254 100" stroke="white" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M250 55 L262 120" stroke="#5ECFE2" stroke-width="10" stroke-linecap="round"/>
+<text x="58" y="138" font-family="Segoe UI,Arial" font-size="11" fill="rgba(255,255,255,.8)" font-style="italic" letter-spacing=".3">Engaging the next generation of Diverse Talent</text>
+</svg>
+</div>
+<div class="hero-badge">🎯 2026 Intern Challenge: Lung Cancer</div>
+<h1>Pitch Workshop <span>FAQ</span></h1>
+<p>Reimagining Early Lung Cancer Detection Across Asia — help both people and providers act sooner.</p>
+<div class="hero-stats">
+<div class="stat-item"><span class="stat-num">7 min</span><span class="stat-lbl">Present</span></div>
+<div class="stat-item"><span class="stat-num">8 min</span><span class="stat-lbl">Q&A</span></div>
+<div class="stat-item"><span class="stat-num">5</span><span class="stat-lbl">Criteria</span></div>
+<div class="stat-item"><span class="stat-num">6</span><span class="stat-lbl">Story Steps</span></div>
+</div>
+<button class="hero-btn" onclick="downloadPPTX()">📊 Download PowerPoint</button>
+</div>
+</section>
+
+<main class="main">
+
+<div class="ribbon">
+<svg width="50" height="60" viewBox="0 0 50 60"><path d="M25 5 C20 5 15 10 15 18 C15 26 25 32 25 32 C25 32 35 26 35 18 C35 10 30 5 25 5 Z" fill="none" stroke="#830051" stroke-width="2.5"/><path d="M20 32 L15 55 L25 48 L35 55 L30 32" fill="none" stroke="#D80B8C" stroke-width="2" stroke-linecap="round"/><circle cx="25" cy="18" r="4" fill="#F0AB00" opacity=".6"/></svg>
+<div><h3>🫁 The Race Against Time</h3><p>Reimagining Early Lung Cancer Detection Across Asia — help people understand risk and seek screening, while enabling providers to identify and refer sooner.</p></div>
+</div>
+
+<section class="section" id="overview">
+<div class="sec-head"><div class="sec-icon"><svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg></div><h2>Program Overview</h2></div>
+<div class="faq"><button class="faq-q" onclick="toggle(this)">What is the focus this year?<span class="faq-toggle">+</span></button><div class="faq-a"><div class="faq-a-inner"><p>The focus is <strong>Lung Cancer</strong>. Design an innovative, scalable solution for early lung cancer detection across Asia.</p></div></div></div>
+<div class="faq"><button class="faq-q" onclick="toggle(this)">Which aspects should the plan cover?<span class="faq-toggle">+</span></button><div class="faq-a"><div class="faq-a-inner"><p>Choose <strong>2–3 areas</strong>:</p><ul><li><strong>Patient and family support networks</strong></li><li><strong>Scientific & systemic interventions</strong> (LDCT, care pathways)</li><li><strong>Diverse advocacy & marketing</strong> (social, community, workplaces)</li></ul></div></div></div>
+</section>
+
+<section class="section" id="timeline">
+<div class="sec-head"><div class="sec-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><h2>Project Timeline</h2></div>
+<div class="tl"><div class="tl-line"></div>
+<div class="tl-item now"><div class="tl-dot"><div class="tl-dot-inner"></div></div><div class="tl-card"><div class="tl-date">📅 9 Jun 2026</div><div class="tl-title">Registration Opens</div><div class="tl-desc">Sign up to participate.</div><span class="tl-badge badge-open">✓ NOW OPEN</span></div></div>
+<div class="tl-item hl"><div class="tl-dot"><div class="tl-dot-inner"></div></div><div class="tl-card"><div class="tl-date">⏰ 29 Jun 2026</div><div class="tl-title">Registration Closes</div><div class="tl-desc">Last day to register.</div><span class="tl-badge badge-dl">⚡ DEADLINE</span></div></div>
+<div class="tl-item"><div class="tl-dot"><div class="tl-dot-inner"></div></div><div class="tl-card"><div class="tl-date">📅 1 Jul 2026</div><div class="tl-title">Challenge Opens</div><div class="tl-desc">Brief released — start developing!</div><span class="tl-badge badge-ev">🚀 KICKOFF</span></div></div>
+<div class="tl-item hl"><div class="tl-dot"><div class="tl-dot-inner"></div></div><div class="tl-card"><div class="tl-date">⏰ 31 Jul 2026</div><div class="tl-title">Submission Closes</div><div class="tl-desc">Submit final proposal.</div><span class="tl-badge badge-dl">⚡ DEADLINE</span></div></div>
+<div class="tl-item"><div class="tl-dot"><div class="tl-dot-inner"></div></div><div class="tl-card"><div class="tl-date">📅 7 Aug 2026</div><div class="tl-title">Pitch Workshop(s)</div><div class="tl-desc">Coaching sessions.</div><span class="tl-badge badge-ev">🎓 WORKSHOP</span></div></div>
+<div class="tl-item"><div class="tl-dot"><div class="tl-dot-inner"></div></div><div class="tl-card"><div class="tl-date">📅 End Aug 2026</div><div class="tl-title">Country Finals</div><div class="tl-desc">TBA by each country.</div><span class="tl-badge badge-tba">📌 TBA</span></div></div>
+<div class="tl-item"><div class="tl-dot"><div class="tl-dot-inner"></div></div><div class="tl-card"><div class="tl-date">📅 1 Sep 2026</div><div class="tl-title">Regional Finalists Announced</div><div class="tl-desc">Top teams announced.</div><span class="tl-badge badge-ev">🏆 ANNOUNCED</span></div></div>
+<div class="tl-item"><div class="tl-dot"><div class="tl-dot-inner"></div></div><div class="tl-card"><div class="tl-date">📅 September 2026</div><div class="tl-title">Regional Finals</div><div class="tl-desc">Compete across the region.</div><span class="tl-badge badge-tba">📌 TBA</span></div></div>
+<div class="tl-item"><div class="tl-dot"><div class="tl-dot-inner"></div></div><div class="tl-card"><div class="tl-date">📅 31 Oct 2026</div><div class="tl-title">Virtual Development Series</div><div class="tl-desc">Ongoing learning for all.</div><span class="tl-badge badge-ev">💻 VIRTUAL</span></div></div>
+</div>
+</section>
+
+<section class="section" id="challenge-pack">
+<div class="sec-head"><div class="sec-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><h2>Challenge Pack</h2></div>
+<div class="cp"><div class="cp-head"><h3>Project iDEA — Intern Challenge</h3><h2>The Race Against Time</h2><p>Reimagining Early Lung Cancer Detection Across Asia</p></div>
+<div class="cp-body"><p class="cp-desc">Design an innovative, scalable solution that helps both sides act sooner.</p>
+<div class="cp-goals"><div class="cp-goal"><h4>👤 For People</h4><ul><li>Understand personal risk and recognize symptoms earlier</li><li>Proactively seek screening before symptoms turn severe</li></ul></div><div class="cp-goal"><h4>🏥 For Care Providers</h4><ul><li>Drive screening adoption and identify high-risk individuals</li><li>Facilitate timely referral to the right diagnostic pathway</li></ul></div></div>
+<div class="cp-the-goal"><h4>🎯 The Goal</h4><p>Help Asia detect lung cancer earlier — empowering both people and providers to act sooner.</p></div>
+<div class="cp-levers"><span class="cp-lever lv-tech">⚙️ Technology</span><span class="cp-lever lv-ai">🤖 AI</span><span class="cp-lever lv-beh">🧠 Behavioural Science</span><span class="cp-lever lv-dig">📱 Digital</span><span class="cp-lever lv-com">🏘️ Community</span><span class="cp-lever lv-hc">💊 Healthcare</span></div>
+<div class="cp-format"><div class="cp-fmt"><div class="num">7 min</div><div class="lbl">to Present</div></div><div class="cp-fmt"><div class="num">8 min</div><div class="lbl">for Q&A</div></div></div></div></div>
+</section>
+
+<section class="section" id="presentation">
+<div class="sec-head"><div class="sec-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><h2>Presentation & Timing</h2></div>
+<div class="faq"><button class="faq-q" onclick="toggle(this)">How much time?<span class="faq-toggle">+</span></button><div class="faq-a"><div class="faq-a-inner"><p><strong>7 minutes</strong> presentation + <strong>8 minutes</strong> Q&A.</p></div></div></div>
+<div class="faq"><button class="faq-q" onclick="toggle(this)">Language?<span class="faq-toggle">+</span></button><div class="faq-a"><div class="faq-a-inner"><p><strong>English</strong> for all countries (Taiwan may use Chinese in regionals).</p></div></div></div>
+<div class="faq"><button class="faq-q" onclick="toggle(this)">Who are the judges?<span class="faq-toggle">+</span></button><div class="faq-a"><div class="faq-a-inner"><p><strong>Country leadership</strong>, representative from <strong>Commercial, Medical or HR</strong>.</p></div></div></div>
+</section>
+
+<section class="section" id="scoring">
+<div class="sec-head"><div class="sec-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><h2>Scoring Criteria</h2></div>
+<div class="faq"><button class="faq-q" onclick="toggle(this)">What are the five evaluation criteria?<span class="faq-toggle">+</span></button><div class="faq-a"><div class="faq-a-inner"><ol><li><strong>Patient Centricity</strong> — impact on patients, families</li><li><strong>Practicality</strong> — feasible, real-world implementation</li><li><strong>Creativity / Digital Innovation</strong> — creative use of tech</li><li><strong>Clarity</strong> — concise slides, clear storyline</li><li><strong>Presentation</strong> — design, communication, Q&A</li></ol></div></div></div>
+</section>
+
+<section class="section" id="pitch">
+<div class="sec-head"><div class="sec-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div><h2>Pitch Structure & Content</h2></div>
+<div class="faq"><button class="faq-q" onclick="toggle(this)">Five essential components?<span class="faq-toggle">+</span></button><div class="faq-a"><div class="faq-a-inner"><ol><li><strong>Problem Statement</strong></li><li><strong>Solution Overview</strong></li><li><strong>USP</strong></li><li><strong>Market Opportunity</strong></li><li><strong>Go-to-Market Strategy</strong></li></ol></div></div></div>
+<div class="faq"><button class="faq-q" onclick="toggle(this)">Six-step story structure?<span class="faq-toggle">+</span></button><div class="faq-a"><div class="faq-a-inner"><div class="flow"><span class="flow-step">Hook</span><span class="flow-arr">→</span><span class="flow-step">Background</span><span class="flow-arr">→</span><span class="flow-step">Challenge</span><span class="flow-arr">→</span><span class="flow-step">Solution</span><span class="flow-arr">→</span><span class="flow-step">Impact</span><span class="flow-arr">→</span><span class="flow-step">Call to Action</span></div><div class="highlight-box"><p><strong>Hook ideas:</strong> Smoking/PM2.5 facts, screening stats, brief patient story.</p></div></div></div></div>
+</section>
+
+<section class="section" id="lung-cancer">
+<div class="sec-head"><div class="sec-icon"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M8 8C5 8 3 11 3 15c0 3 1.5 5 4 5 2 0 3.5-1 4-2.5"/><path d="M16 8c3 0 5 3 5 7 0 3-1.5 5-4 5-2 0-3.5-1-4-2.5"/></svg></div><h2>Lung Cancer Content Guidance</h2></div>
+<div class="faq"><button class="faq-q" onclick="toggle(this)">Key public messages?<span class="faq-toggle">+</span></button><div class="faq-a"><div class="faq-a-inner"><ul><li><strong>Risk factors:</strong> smoking, pollution, cough, weight loss</li><li><strong>LDCT screening</strong> for high-risk groups</li><li><strong>Care pathway:</strong> referral, MDT, palliative care</li><li><strong>Reduce stigma:</strong> empathetic, blame-free messaging</li></ul></div></div></div>
+<div class="faq"><button class="faq-q" onclick="toggle(this)">Campaign approaches?<span class="faq-toggle">+</span></button><div class="faq-a"><div class="faq-a-inner"><ul><li><strong>Workplaces:</strong> screening, cessation workshops</li><li><strong>Communities:</strong> clinic partnerships, mobile consults</li><li><strong>Digital:</strong> LDCT videos, chatbot, support groups</li></ul><div class="warning-box"><p><strong>⚠️</strong> Validate medical content with trusted sources.</p></div></div></div></div>
+</section>
+
+<section class="section" id="slides">
+<div class="sec-head"><div class="sec-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div><h2>Slide Preparation & Delivery</h2></div>
+<div class="faq"><button class="faq-q" onclick="toggle(this)">Professional deck tips?<span class="faq-toggle">+</span></button><div class="faq-a"><div class="faq-a-inner"><ul><li>High-quality visuals, consistent formatting</li><li>Contrast & font sizes for key points</li><li>Simple layouts, clear purpose per slide</li></ul></div></div></div>
+<div class="faq"><button class="faq-q" onclick="toggle(this)">Virtual vs. on-site?<span class="faq-toggle">+</span></button><div class="faq-a"><div class="faq-a-inner"><p><strong>Virtual:</strong> test tech, camera eye contact</p><p><strong>On-site:</strong> strong opening, body language, rehearsed transitions</p></div></div></div>
+</section>
+
+<section class="section" id="judges">
+<div class="sec-head"><div class="sec-icon"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></div><h2>Anticipated Judge Questions</h2></div>
+<div class="faq"><button class="faq-q" onclick="toggle(this)">What will judges ask?<span class="faq-toggle">+</span></button><div class="faq-a"><div class="faq-a-inner"><ol><li>Target audience & reach?</li><li>USP vs. existing campaigns?</li><li>Channels/partners & GTM?</li><li>How to measure impact?</li><li>Handle sensitive topics?</li><li>Cost-effective & sustainable?</li></ol></div></div></div>
+<div class="faq"><button class="faq-q" onclick="toggle(this)">Answering tough questions?<span class="faq-toggle">+</span></button><div class="faq-a"><div class="faq-a-inner"><div class="highlight-box"><p>Reference evidence, be concise, propose <strong>pilot with clear KPIs</strong>.</p></div></div></div></div>
+</section>
+
+<section class="section" id="tips">
+<div class="sec-head"><div class="sec-icon"><svg viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></div><h2>Cautions & Tips</h2></div>
+<div class="faq"><button class="faq-q" onclick="toggle(this)">What to avoid?<span class="faq-toggle">+</span></button><div class="faq-a"><div class="faq-a-inner"><div class="warning-box"><ul><li>Dense text on slides</li><li>Excessive colors</li><li>Reading verbatim</li><li>Weak narrative</li><li>Poor time management</li><li>Unclear next steps</li></ul></div></div></div></div>
+<div class="faq"><button class="faq-q" onclick="toggle(this)">Powerful 7-minute pitch?<span class="faq-toggle">+</span></button><div class="faq-a"><div class="faq-a-inner"><ol><li><strong>Hook</strong> on risk/screening</li><li><strong>Problem → Solution → Impact</strong></li><li>Measurable <strong>KPIs</strong></li><li>Highlight <strong>USP</strong></li><li>Clear <strong>Call to Action</strong></li></ol></div></div></div>
+</section>
+
+<section class="section" id="general-qa">
+<div class="sec-head"><div class="sec-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><h2>General Q&A</h2></div>
+
+<div class="faq"><button class="faq-q" onclick="toggle(this)"><span class="faq-q-content"><span class="faq-q-ico" style="background:rgba(197,217,45,.2)">🎓</span>Can I participate if I have graduated?</span><span class="faq-toggle">+</span></button><div class="faq-a"><div class="faq-a-inner"><p>You must be an <strong>active undergraduate or postgraduate student</strong> in an eligible country.</p><div class="info-box"><p><strong>Eligible Countries:</strong></p><div class="country-tags"><span class="country-tag"><img src="https://flagcdn.com/w40/in.png" alt="IN">India</span><span class="country-tag"><img src="https://flagcdn.com/w40/tw.png" alt="TW">Taiwan</span><span class="country-tag"><img src="https://flagcdn.com/w40/my.png" alt="MY">Malaysia</span><span class="country-tag"><img src="https://flagcdn.com/w40/sg.png" alt="SG">Singapore</span><span class="country-tag"><img src="https://flagcdn.com/w40/vn.png" alt="VN">Vietnam</span><span class="country-tag"><img src="https://flagcdn.com/w40/id.png" alt="ID">Indonesia</span><span class="country-tag"><img src="https://flagcdn.com/w40/ph.png" alt="PH">Philippines</span><span class="country-tag"><img src="https://flagcdn.com/w40/th.png" alt="TH">Thailand</span><span class="country-tag"><img src="https://flagcdn.com/w40/kr.png" alt="KR">Korea</span></div></div></div></div></div>
+
+<div class="faq"><button class="faq-q" onclick="toggle(this)"><span class="faq-q-content"><span class="faq-q-ico" style="background:rgba(94,207,226,.2)">🤝</span>Cross-university/country teams?</span><span class="faq-toggle">+</span></button><div class="faq-a"><div class="faq-a-inner"><p><strong>Yes!</strong> As long as all members are physically located in an eligible country.</p></div></div></div>
+
+<div class="faq"><button class="faq-q" onclick="toggle(this)"><span class="faq-q-content"><span class="faq-q-ico" style="background:rgba(233,30,123,.15)">🔄</span>Participated in 2025 — can I join?</span><span class="faq-toggle">+</span></button><div class="faq-a"><div class="faq-a-inner"><p><strong>Yes</strong>, as long as you were <strong>NOT shortlisted to 2025 Regional Finals</strong>.</p></div></div></div>
+
+<div class="faq"><button class="faq-q" onclick="toggle(this)"><span class="faq-q-content"><span class="faq-q-ico" style="background:rgba(107,45,123,.15)">📊</span>Cover page & appendix in the 5 slides?</span><span class="faq-toggle">+</span></button><div class="faq-a"><div class="faq-a-inner"><p><strong>No.</strong> Separate: 1 cover + max 3 appendix slides.</p><div class="info-box"><p>📐 <strong>Total:</strong> 1 Cover + 5 Content + up to 3 Appendix = max 9 slides</p></div></div></div></div>
+
+<div class="faq"><button class="faq-q" onclick="toggle(this)"><span class="faq-q-content"><span class="faq-q-ico" style="background:rgba(240,171,0,.2)">📝</span>Same project for everyone?</span><span class="faq-toggle">+</span></button><div class="faq-a"><div class="faq-a-inner"><p><strong>Yes</strong>, same challenge for all 2026 participants.</p></div></div></div>
+
+<div class="faq"><button class="faq-q" onclick="toggle(this)"><span class="faq-q-content"><span class="faq-q-ico" style="background:rgba(0,133,124,.15)">💼</span>How long is the internship?</span><span class="faq-toggle">+</span></button><div class="faq-a"><div class="faq-a-inner"><p>Depends on <strong>internship requirements in each country</strong>.</p></div></div></div>
+
+<div class="faq"><button class="faq-q" onclick="toggle(this)"><span class="faq-q-content"><span class="faq-q-ico" style="background:rgba(94,207,226,.2)">💻</span>Who joins virtual learning sessions?</span><span class="faq-toggle">+</span></button><div class="faq-a"><div class="faq-a-inner"><p><strong>All registered students</strong> — not just finalists.</p><div class="highlight-box"><p>🎉 Virtual learning is for <strong>all participants</strong>!</p></div></div></div></div>
+</section>
+
+<div class="dl-section">
+<h3>📊 Download FAQ as PowerPoint</h3>
+<p>Professional branded presentation deck with standard font sizes ready for presenting.</p>
+<button class="dl-btn" onclick="downloadPPTX()">📊 Download .pptx</button>
+</div>
+
+</main>
+
+<footer class="footer">
+<div class="footer-logo">
+<svg viewBox="0 0 240 60" xmlns="http://www.w3.org/2000/svg">
+<circle cx="16" cy="11" r="9" fill="#C5D92D" stroke="white" stroke-width="1.5"/>
+<path d="M10 20 L10 16 Q10 11 16 11 Q22 11 22 16 L22 20" stroke="white" stroke-width="1.5" fill="none"/>
+<line x1="10" y1="22" x2="22" y2="22" stroke="white" stroke-width="1.2"/>
+<text x="32" y="12" font-family="Segoe UI" font-size="6.5" font-weight="700" fill="rgba(255,255,255,.7)" letter-spacing="1.5">PROJECT</text>
+<path d="M32 17 L32 38 M28 17 L36 17 M28 38 L36 38" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/>
+<rect x="30.5" y="19" width="3" height="15" rx="1.5" fill="#E91E7B"/>
+<path d="M42 17 L42 38 M42 17 L50 17 Q55 17 55 22 L55 33 Q55 38 50 38 L42 38" stroke="white" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M61 17 L61 38 M61 17 L72 17 M61 27.5 L70 27.5 M61 38 L72 38" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/>
+<rect x="59.5" y="20" width="3" height="14" rx="1.5" fill="#6B2D7B"/>
+<path d="M77 38 L83 17 L89 38 M79 32 L87 32" stroke="white" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M86 19 L89 38" stroke="#5ECFE2" stroke-width="3.5" stroke-linecap="round"/>
+<text x="28" y="52" font-family="Segoe UI" font-size="6" fill="rgba(255,255,255,.6)" font-style="italic">Engaging the next generation of Diverse Talent</text>
+</svg>
+</div>
+<p>Project <span class="accent">iDEA</span> Pitch Workshop — Lung Cancer 2026</p>
+</footer>
+
+<button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<div class="toast" id="toast"></div>
+
+<script>
+function toggle(btn){const faq=btn.parentElement;const ans=faq.querySelector('.faq-a');const sec=faq.closest('.section');const isActive=faq.classList.contains('active');sec.querySelectorAll('.faq').forEach(f=>{f.classList.remove('active');f.querySelector('.faq-a').style.maxHeight=null});if(!isActive){faq.classList.add('active');ans.style.maxHeight=ans.scrollHeight+'px'}}
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('active')));
+window.addEventListener('scroll',()=>document.getElementById('btt').classList.toggle('show',window.scrollY>400));
+document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('.section').forEach(s=>{const f=s.querySelector('.faq');if(f){f.classList.add('active');const a=f.querySelector('.faq-a');a.style.maxHeight=a.scrollHeight+'px'}})});
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),5000)}
+
+// ===== PPTX GENERATION — STANDARD PRESENTATION FONT SIZES =====
+// Title: 36-44pt | Subtitle: 24-28pt | Body: 18-22pt | Caption: 14-16pt
+function downloadPPTX(){
+    document.getElementById('loadingOverlay').classList.add('show');
+
+    setTimeout(()=>{
+    try{
+    const pptx=new PptxGenJS();
+    pptx.author='Project iDEA';
+    pptx.title='Project iDEA – Lung Cancer FAQ 2026';
+    pptx.layout='LAYOUT_WIDE';
+
+    const P='830051',D='2E004F',M='D80B8C',G='F0AB00',T='2D3748',TG='4A5568',W='FFFFFF';
+
+    // Branded header helper
+    function hdr(s,title,num){
+        s.addShape(pptx.ShapeType.rect,{x:0,y:0,w:'100%',h:.18,fill:{color:P}});
+        s.addShape(pptx.ShapeType.rect,{x:0,y:.18,w:2.2,h:.06,fill:{color:G}});
+        if(num){
+            s.addShape(pptx.ShapeType.roundRect,{x:.5,y:.5,w:.6,h:.6,fill:{color:D},rectRadius:.1});
+            s.addText(num,{x:.5,y:.5,w:.6,h:.6,fontSize:22,fontFace:'Segoe UI',color:W,bold:true,align:'center',valign:'middle'});
+            s.addText(title,{x:1.3,y:.45,w:10,h:.7,fontSize:28,fontFace:'Segoe UI',color:P,bold:true,valign:'middle'});
+        }
+        s.addShape(pptx.ShapeType.rect,{x:.5,y:1.25,w:12.3,h:.04,fill:{color:M}});
+        s.addText('Project iDEA  |  Lung Cancer FAQ 2026',{x:.5,y:7.05,w:8,h:.35,fontSize:11,fontFace:'Segoe UI',color:'AAAAAA'});
+    }
+
+    // ══════ SLIDE 1: TITLE ══════
+    let s=pptx.addSlide();s.background={fill:D};
+    s.addShape(pptx.ShapeType.rect,{x:0,y:0,w:'100%',h:.12,fill:{color:G}});
+    s.addShape(pptx.ShapeType.rect,{x:0,y:7.38,w:'100%',h:.12,fill:{color:G}});
+    s.addShape(pptx.ShapeType.ellipse,{x:9,y:-.8,w:5.5,h:5.5,fill:{color:P,transparency:65}});
+    s.addShape(pptx.ShapeType.ellipse,{x:-1.5,y:5,w:4.5,h:4.5,fill:{color:M,transparency:75}});
+    s.addText('2026 INTERN CHALLENGE',{x:1.2,y:1.5,w:6,h:.5,fontSize:16,fontFace:'Segoe UI',color:G,bold:true,charSpacing:4});
+    s.addText('Project iDEA',{x:1.2,y:2.2,w:10,h:1.3,fontSize:48,fontFace:'Segoe UI',color:W,bold:true});
+    s.addText('Pitch Workshop FAQ',{x:1.2,y:3.4,w:10,h:.9,fontSize:32,fontFace:'Segoe UI',color:'CCCCCC'});
+    s.addShape(pptx.ShapeType.rect,{x:1.2,y:4.5,w:1.2,h:.05,fill:{color:G}});
+    s.addText('The Race Against Time:\nReimagining Early Lung Cancer Detection Across Asia',{x:1.2,y:4.8,w:9.5,h:1.1,fontSize:18,fontFace:'Segoe UI',color:G,lineSpacingMultiple:1.4});
+    s.addText('Engaging the next generation of Diverse Talent',{x:1.2,y:6.5,w:8,h:.4,fontSize:14,fontFace:'Segoe UI',color:'888888',italic:true});
+
+    // ══════ SLIDE 2: TIMELINE ══════
+    s=pptx.addSlide();hdr(s,'Project Timeline','1');
+    const tl=[
+        ['9 Jun 2026','Registration Opens','NOW OPEN','active'],
+        ['29 Jun 2026','Registration Closes','DEADLINE','deadline'],
+        ['1 Jul 2026','Challenge Opens','KICKOFF',''],
+        ['31 Jul 2026','Submission Closes','DEADLINE','deadline'],
+        ['7 Aug 2026','Pitch Workshop(s)','WORKSHOP',''],
+        ['End Aug 2026','Country Finals','TBA',''],
+        ['1 Sep 2026','Regional Finalists','ANNOUNCED',''],
+        ['Sep 2026','Regional Finals','TBA',''],
+        ['31 Oct 2026','Virtual Dev Series','VIRTUAL','']
+    ];
+    tl.forEach((item,i)=>{
+        const y=1.5+i*.6;
+        const isD=item[3]==='deadline',isA=item[3]==='active';
+        const dotC=isD?M:isA?'C5D92D':P;
+        s.addShape(pptx.ShapeType.ellipse,{x:.7,y:y+.08,w:.2,h:.2,fill:{color:dotC}});
+        s.addText(item[0],{x:1.1,y:y,w:2,h:.36,fontSize:14,fontFace:'Segoe UI',color:isD?M:isA?'5A6B00':P,bold:true,valign:'middle'});
+        s.addText(item[1],{x:3.3,y:y,w:5.5,h:.36,fontSize:16,fontFace:'Segoe UI',color:T,bold:true,valign:'middle'});
+        if(item[2]){
+            const bgC=isD?'FDEEF5':isA?'F5FFDA':'EBF8FF';
+            const txC=isD?M:isA?'5A6B00':'1A7A8A';
+            s.addShape(pptx.ShapeType.roundRect,{x:9.5,y:y+.02,w:2,h:.34,fill:{color:bgC},rectRadius:.05});
+            s.addText(item[2],{x:9.5,y:y+.02,w:2,h:.34,fontSize:11,fontFace:'Segoe UI',color:txC,bold:true,align:'center',valign:'middle'});
+        }
+    });
+
+    // ══════ SLIDE 3: CHALLENGE PACK ══════
+    s=pptx.addSlide();hdr(s,'Challenge Pack','2');
+    s.addShape(pptx.ShapeType.roundRect,{x:.5,y:1.5,w:12.3,h:1.5,fill:{color:D},rectRadius:.12});
+    s.addText('PROJECT iDEA — INTERN CHALLENGE',{x:.8,y:1.55,w:12,h:.35,fontSize:12,fontFace:'Segoe UI',color:G,charSpacing:3,align:'center'});
+    s.addText('The Race Against Time',{x:.8,y:1.95,w:12,h:.6,fontSize:28,fontFace:'Segoe UI',color:W,bold:true,align:'center'});
+    s.addText('Reimagining Early Lung Cancer Detection Across Asia',{x:.8,y:2.55,w:12,h:.35,fontSize:14,fontFace:'Segoe UI',color:'CCCCCC',align:'center'});
+    s.addText('Design an innovative, scalable solution that helps both\npeople and providers act sooner.',{x:1.5,y:3.25,w:10.3,h:.8,fontSize:16,fontFace:'Segoe UI',color:T,align:'center',lineSpacingMultiple:1.4});
+    // Goals
+    s.addShape(pptx.ShapeType.roundRect,{x:.5,y:4.2,w:5.9,h:1.5,fill:{color:'FBF5F9'},line:{color:'F5E6F0',width:1},rectRadius:.1});
+    s.addText('FOR PEOPLE',{x:.8,y:4.3,w:5,h:.35,fontSize:14,fontFace:'Segoe UI',color:M,bold:true,charSpacing:2});
+    s.addText('• Understand risk & recognize symptoms\n• Proactively seek screening',{x:.8,y:4.7,w:5.4,h:.9,fontSize:14,fontFace:'Segoe UI',color:TG,lineSpacingMultiple:1.5});
+    s.addShape(pptx.ShapeType.roundRect,{x:6.9,y:4.2,w:5.9,h:1.5,fill:{color:'FBF5F9'},line:{color:'F5E6F0',width:1},rectRadius:.1});
+    s.addText('FOR CARE PROVIDERS',{x:7.2,y:4.3,w:5,h:.35,fontSize:14,fontFace:'Segoe UI',color:M,bold:true,charSpacing:2});
+    s.addText('• Drive screening & identify high-risk\n• Facilitate timely referral',{x:7.2,y:4.7,w:5.4,h:.9,fontSize:14,fontFace:'Segoe UI',color:TG,lineSpacingMultiple:1.5});
+    // Levers
+    s.addText('DESIGN LEVERS',{x:.5,y:5.95,w:12.3,h:.35,fontSize:14,fontFace:'Segoe UI',color:P,bold:true,align:'center',charSpacing:3});
+    s.addText('Technology   •   AI   •   Behavioural Science   •   Digital   •   Community   •   Healthcare',{x:1,y:6.35,w:11.3,h:.4,fontSize:16,fontFace:'Segoe UI',color:TG,align:'center'});
+
+    // ══════ SLIDE 4: FORMAT & TIMING ══════
+    s=pptx.addSlide();hdr(s,'Presentation Format','3');
+    // Big numbers
+    s.addShape(pptx.ShapeType.roundRect,{x:1,y:1.8,w:4.5,h:2.5,fill:{color:'FBF5F9'},line:{color:'F5E6F0',width:1.5},rectRadius:.15});
+    s.addText('7',{x:1,y:1.9,w:4.5,h:1.5,fontSize:72,fontFace:'Segoe UI',color:P,bold:true,align:'center'});
+    s.addText('minutes to present',{x:1,y:3.4,w:4.5,h:.6,fontSize:18,fontFace:'Segoe UI',color:TG,align:'center'});
+    s.addShape(pptx.ShapeType.roundRect,{x:6.5,y:1.8,w:4.5,h:2.5,fill:{color:'FBF5F9'},line:{color:'F5E6F0',width:1.5},rectRadius:.15});
+    s.addText('8',{x:6.5,y:1.9,w:4.5,h:1.5,fontSize:72,fontFace:'Segoe UI',color:P,bold:true,align:'center'});
+    s.addText('minutes for Q&A',{x:6.5,y:3.4,w:4.5,h:.6,fontSize:18,fontFace:'Segoe UI',color:TG,align:'center'});
+    // Details
+    s.addText('Language:',{x:1,y:4.8,w:2.5,h:.5,fontSize:18,fontFace:'Segoe UI',color:P,bold:true});
+    s.addText('English for all countries',{x:3.5,y:4.8,w:8,h:.5,fontSize:18,fontFace:'Segoe UI',color:T});
+    s.addText('Judges:',{x:1,y:5.4,w:2.5,h:.5,fontSize:18,fontFace:'Segoe UI',color:P,bold:true});
+    s.addText('Country leadership — Commercial, Medical or HR',{x:3.5,y:5.4,w:8,h:.5,fontSize:18,fontFace:'Segoe UI',color:T});
+    s.addText('Slides:',{x:1,y:6,w:2.5,h:.5,fontSize:18,fontFace:'Segoe UI',color:P,bold:true});
+    s.addText('5 content + 1 cover + max 3 appendix = 9 max',{x:3.5,y:6,w:8,h:.5,fontSize:18,fontFace:'Segoe UI',color:T});
+
+    // ══════ SLIDE 5: SCORING ══════
+    s=pptx.addSlide();hdr(s,'Scoring Criteria','4');
+    const scores=[
+        ['Patient Centricity','Impact on patients, high-risk individuals, families'],
+        ['Practicality','Feasible solutions for real-world implementation'],
+        ['Creativity / Digital Innovation','Creative use of technology & digital tools'],
+        ['Clarity','Concise slides, clear storyline, easy-to-follow'],
+        ['Presentation','Slide design, communication, Q&A performance']
+    ];
+    scores.forEach((sc,i)=>{
+        const y=1.5+i*1.1;
+        s.addShape(pptx.ShapeType.roundRect,{x:.6,y:y,w:.6,h:.6,fill:{color:D},rectRadius:.08});
+        s.addText(''+(i+1),{x:.6,y:y,w:.6,h:.6,fontSize:22,fontFace:'Segoe UI',color:W,bold:true,align:'center',valign:'middle'});
+        s.addText(sc[0],{x:1.5,y:y,w:10,h:.4,fontSize:20,fontFace:'Segoe UI',color:T,bold:true});
+        s.addText(sc[1],{x:1.5,y:y+.42,w:10,h:.35,fontSize:16,fontFace:'Segoe UI',color:TG});
+        if(i<4) s.addShape(pptx.ShapeType.rect,{x:1.5,y:y+.9,w:10.5,h:.015,fill:{color:'EEEEEE'}});
+    });
+
+    // ══════ SLIDE 6: PITCH STRUCTURE ══════
+    s=pptx.addSlide();hdr(s,'Pitch Structure','5');
+    s.addText('5 ESSENTIAL COMPONENTS',{x:.6,y:1.5,w:6,h:.4,fontSize:16,fontFace:'Segoe UI',color:P,bold:true,charSpacing:2});
+    const comps=['Problem Statement','Solution Overview','USP (Unique Selling Proposition)','Market Opportunity','Go-to-Market Strategy'];
+    comps.forEach((c,i)=>{
+        s.addText((i+1)+'.  '+c,{x:.8,y:2+i*.55,w:6,h:.5,fontSize:18,fontFace:'Segoe UI',color:T,bold:true});
+    });
+    // Story flow
+    s.addText('6-STEP STORY STRUCTURE',{x:.6,y:5,w:8,h:.4,fontSize:16,fontFace:'Segoe UI',color:P,bold:true,charSpacing:2});
+    const steps=['Hook','Background','Challenge','Solution','Impact','CTA'];
+    steps.forEach((st,i)=>{
+        const x=.6+i*2;
+        s.addShape(pptx.ShapeType.roundRect,{x:x,y:5.55,w:1.6,h:.55,fill:{color:P},rectRadius:.08});
+        s.addText(st,{x:x,y:5.55,w:1.6,h:.55,fontSize:14,fontFace:'Segoe UI',color:W,bold:true,align:'center',valign:'middle'});
+        if(i<5) s.addText('→',{x:x+1.6,y:5.55,w:.4,h:.55,fontSize:20,fontFace:'Segoe UI',color:G,bold:true,align:'center',valign:'middle'});
+    });
+    // Tip box
+    s.addShape(pptx.ShapeType.rect,{x:.55,y:6.35,w:.07,h:.6,fill:{color:G}});
+    s.addShape(pptx.ShapeType.roundRect,{x:.62,y:6.35,w:8,h:.6,fill:{color:'FFFCF0'},rectRadius:.06});
+    s.addText('Hook ideas: Smoking/PM2.5 facts, screening stats, patient story',{x:.85,y:6.35,w:7.7,h:.6,fontSize:14,fontFace:'Segoe UI',color:T,valign:'middle'});
+
+    // ══════ SLIDE 7: LUNG CANCER GUIDANCE ══════
+    s=pptx.addSlide();hdr(s,'Lung Cancer Guidance','6');
+    s.addText('KEY PUBLIC MESSAGES',{x:.6,y:1.5,w:6,h:.4,fontSize:16,fontFace:'Segoe UI',color:P,bold:true,charSpacing:2});
+    s.addText('•  Risk factors: smoking, pollution, persistent cough, weight loss\n•  LDCT screening recommended for high-risk groups\n•  Care pathway: referral → MDT → treatment/palliative\n•  Reduce stigma: empathetic, blame-free messaging',{x:.8,y:2,w:11,h:2.2,fontSize:18,fontFace:'Segoe UI',color:T,lineSpacingMultiple:1.6});
+    s.addText('CAMPAIGN APPROACHES',{x:.6,y:4.4,w:6,h:.4,fontSize:16,fontFace:'Segoe UI',color:P,bold:true,charSpacing:2});
+    s.addText('•  Workplaces: screening programs, cessation workshops\n•  Communities: clinic partnerships, mobile consultations\n•  Digital: LDCT explainer videos, chatbot, support groups',{x:.8,y:4.9,w:11,h:1.6,fontSize:18,fontFace:'Segoe UI',color:T,lineSpacingMultiple:1.6});
+    // Warning
+    s.addShape(pptx.ShapeType.rect,{x:.55,y:6.6,w:.07,h:.5,fill:{color:M}});
+    s.addShape(pptx.ShapeType.roundRect,{x:.62,y:6.6,w:9,h:.5,fill:{color:'FEF5FA'},rectRadius:.06});
+    s.addText('⚠️  Validate all medical content with trusted sources',{x:.85,y:6.6,w:8.7,h:.5,fontSize:14,fontFace:'Segoe UI',color:T,valign:'middle',bold:true});
+
+    // ══════ SLIDE 8: JUDGE QUESTIONS ══════
+    s=pptx.addSlide();hdr(s,'Anticipated Judge Questions','7');
+    const qs=['Who is your target audience and projected reach?','What is your USP vs. existing campaigns?','Which channels/partners for go-to-market?','How will you measure impact (KPIs)?','How do you handle sensitive topics?','Is it cost-effective and sustainable?'];
+    qs.forEach((q,i)=>{
+        s.addText((i+1)+'.',{x:.6,y:1.5+i*.85,w:.5,h:.5,fontSize:20,fontFace:'Segoe UI',color:P,bold:true,valign:'top'});
+        s.addText(q,{x:1.1,y:1.5+i*.85,w:11,h:.5,fontSize:18,fontFace:'Segoe UI',color:T,valign:'top'});
+    });
+    // Tip
+    s.addShape(pptx.ShapeType.rect,{x:.55,y:6.8,w:.07,h:.4,fill:{color:G}});
+    s.addShape(pptx.ShapeType.roundRect,{x:.62,y:6.8,w:10,h:.4,fill:{color:'FFFCF0'},rectRadius:.05});
+    s.addText('Tip: Reference evidence, be concise, propose a pilot with clear KPIs',{x:.85,y:6.8,w:9.7,h:.4,fontSize:14,fontFace:'Segoe UI',color:T,valign:'middle'});
+
+    // ══════ SLIDE 9: TIPS ══════
+    s=pptx.addSlide();hdr(s,'Tips for a Powerful Pitch','8');
+    // Do's
+    s.addShape(pptx.ShapeType.roundRect,{x:.5,y:1.5,w:5.8,h:4.8,fill:{color:'F0FFF4'},line:{color:'C6F6D5',width:1.5},rectRadius:.12});
+    s.addText('DO',{x:.8,y:1.6,w:5,h:.5,fontSize:20,fontFace:'Segoe UI',color:'276749',bold:true});
+    s.addText('✓  Start with a compelling hook\n✓  Follow Problem → Solution → Impact\n✓  Include measurable KPIs\n✓  Highlight your USP clearly\n✓  End with strong Call to Action\n✓  Rehearse timing (7 min max)',{x:.8,y:2.2,w:5.3,h:3.8,fontSize:16,fontFace:'Segoe UI',color:'2D3748',lineSpacingMultiple:1.7});
+    // Don'ts
+    s.addShape(pptx.ShapeType.roundRect,{x:6.9,y:1.5,w:5.8,h:4.8,fill:{color:'FFF5F5'},line:{color:'FED7D7',width:1.5},rectRadius:.12});
+    s.addText('DON\'T',{x:7.2,y:1.6,w:5,h:.5,fontSize:20,fontFace:'Segoe UI',color:'9B2C2C',bold:true});
+    s.addText('✗  Dense text on slides\n✗  Excessive colors/animations\n✗  Read verbatim from slides\n✗  Weak or unclear narrative\n✗  Go over time limit\n✗  Skip the call to action',{x:7.2,y:2.2,w:5.3,h:3.8,fontSize:16,fontFace:'Segoe UI',color:'2D3748',lineSpacingMultiple:1.7});
+
+    // ══════ SLIDE 10: GENERAL Q&A ══════
+    s=pptx.addSlide();hdr(s,'General Q&A','9');
+    const qas=[
+        ['Eligibility','Active undergraduate/postgraduate student'],
+        ['Countries','India • Taiwan • Malaysia • Singapore\nVietnam • Indonesia • Philippines • Thailand • Korea'],
+        ['Cross-uni teams','Yes — all members must be in eligible country'],
+        ['2025 alumni','Can rejoin if NOT in 2025 Regional Finals'],
+        ['Slides','1 Cover + 5 Content + up to 3 Appendix'],
+        ['Virtual learning','All registered students — not just finalists']
+    ];
+    qas.forEach((qa,i)=>{
+        const y=1.5+i*.9;
+        s.addText(qa[0],{x:.6,y:y,w:2.8,h:.45,fontSize:16,fontFace:'Segoe UI',color:P,bold:true,valign:'top'});
+        s.addText(qa[1],{x:3.5,y:y,w:9,h:.75,fontSize:16,fontFace:'Segoe UI',color:T,valign:'top',lineSpacingMultiple:1.3});
+        if(i<5) s.addShape(pptx.ShapeType.rect,{x:.6,y:y+.78,w:11.7,h:.015,fill:{color:'F0F0F0'}});
+    });
+
+    // ══════ SLIDE 11: CLOSING ══════
+    s=pptx.addSlide();s.background={fill:D};
+    s.addShape(pptx.ShapeType.rect,{x:0,y:0,w:'100%',h:.12,fill:{color:G}});
+    s.addShape(pptx.ShapeType.rect,{x:0,y:7.38,w:'100%',h:.12,fill:{color:G}});
+    s.addShape(pptx.ShapeType.ellipse,{x:8.5,y:4,w:6,h:6,fill:{color:P,transparency:65}});
+    s.addText('Good Luck!',{x:1,y:2.2,w:11.3,h:1.5,fontSize:54,fontFace:'Segoe UI',color:W,bold:true,align:'center'});
+    s.addShape(pptx.ShapeType.rect,{x:5.5,y:3.8,w:2.3,h:.06,fill:{color:G}});
+    s.addText('Prepare well. Tell a compelling story.\nMake an impact for lung cancer patients.',{x:2,y:4.2,w:9.3,h:1.3,fontSize:22,fontFace:'Segoe UI',color:G,align:'center',lineSpacingMultiple:1.5});
+    s.addText('7 min presentation  •  8 min Q&A  •  5 content slides',{x:2,y:5.7,w:9.3,h:.5,fontSize:16,fontFace:'Segoe UI',color:'AAAAAA',align:'center'});
+    s.addText('Project iDEA 2026 — Engaging the next generation of Diverse Talent',{x:2,y:6.5,w:9.3,h:.5,fontSize:14,fontFace:'Segoe UI',color:'777777',align:'center',italic:true});
+
+    pptx.writeFile({fileName:'Project_iDEA_FAQ_2026.pptx'}).then(()=>{
+        document.getElementById('loadingOverlay').classList.remove('show');
+        toast('✅ Downloaded: Project_iDEA_FAQ_2026.pptx');
+    }).catch(e=>{
+        document.getElementById('loadingOverlay').classList.remove('show');
+        toast('❌ Error: '+e.message);
+    });
+    }catch(e){
+        document.getElementById('loadingOverlay').classList.remove('show');
+        toast('❌ Error: '+e.message);
+    }
+    },300);
+}
+</script>
+</body>
+</html>
